@@ -1,0 +1,22 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controller;
+
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
+
+final class LoginController extends AbstractController
+{
+    #[Route('/connexion', name: 'app_login', methods: ['GET', 'POST'])]
+    public function login(AuthenticationUtils $authentication): Response
+    {
+        return $this->render('account/login.html.twig', [
+            'last_email' => $authentication->getLastUsername(),
+            'authentication_failed' => $authentication->getLastAuthenticationError() !== null,
+        ]);
+    }
+}

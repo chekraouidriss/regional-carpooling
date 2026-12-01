@@ -13,3 +13,11 @@ security:
         main:
             lazy: true
             provider: accounts
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                enable_csrf: true
+                default_target_path: app_login
+            login_throttling:
+                max_attempts: 5
+                interval: '1 minute'

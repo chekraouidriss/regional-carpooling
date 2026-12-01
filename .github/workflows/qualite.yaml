@@ -25,6 +25,7 @@ jobs:
           composer validate --strict
           find src public config migrations tests -name '*.php' -exec php -l {} +
           php bin/console lint:yaml config .github/workflows
+          php bin/console lint:twig templates
           php bin/console lint:container
       - name: Exécuter les tests
         run: |

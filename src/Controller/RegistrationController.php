@@ -64,6 +64,6 @@ final class RegistrationController extends AbstractController
 
         $this->addFlash('info', 'La demande a été traitée. Vous pouvez essayer de vous connecter.');
 
-        return $this->redirectToRoute('app_register', status: Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute('app_login', status: Response::HTTP_SEE_OTHER);
     }
 }

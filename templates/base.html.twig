@@ -6,7 +6,7 @@
     <title>{% block title %}Covoiturage régional{% endblock %}</title>
 </head>
 <body>
-    <header><nav aria-label="Navigation principale"><a href="{{ path('app_register') }}">Inscription</a></nav></header>
+    <header><nav aria-label="Navigation principale"><a href="{{ path('app_register') }}">Inscription</a> <a href="{{ path('app_login') }}">Connexion</a></nav></header>
     <main>
         {% for message in app.flashes('info') %}
             <p role="status">{{ message }}</p>
