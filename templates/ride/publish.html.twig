@@ -1,0 +1,28 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Publier un trajet · Covoiturage régional{% endblock %}
+
+{% block body %}
+    <h1>Publier un trajet</h1>
+    {% if error is defined %}<p role="alert">{{ error }}</p>{% endif %}
+    <form method="post">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('publish_ride') }}">
+        <p><label>Véhicule <input name="vehicle" maxlength="100" required></label></p>
+        <p><label>Nombre de places <input name="capacity" type="number" min="1" max="9" required></label></p>
+        <p>Renseignez au moins deux étapes, dans l’ordre. Les horaires sont en heure du Maroc. Le dernier tarif est ignoré.</p>
+        {% for index in 0..4 %}
+            <fieldset>
+                <legend>Étape {{ index + 1 }}</legend>
+                <label>Ville
+                    <select name="stops[{{ index }}][city]" {{ index < 2 ? 'required' }}>
+                        <option value="">Choisir une ville</option>
+                        {% for city in cities %}<option value="{{ city.id }}">{{ city.name }}</option>{% endfor %}
+                    </select>
+                </label>
+                <label>Horaire <input type="datetime-local" name="stops[{{ index }}][time]" {{ index < 2 ? 'required' }}></label>
+                <label>Prix vers l’étape suivante (centimes de DH) <input type="number" min="0" max="10000000" name="stops[{{ index }}][price]"></label>
+            </fieldset>
+        {% endfor %}
+        <button>Publier</button>
+    </form>
+{% endblock %}
