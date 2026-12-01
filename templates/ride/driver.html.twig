@@ -10,6 +10,12 @@
             <ul>
                 {% for stop in row.stops %}<li>{{ stop.city.name }} — {{ stop.passingAt|date('d/m/Y H:i', 'Africa/Casablanca') }}</li>{% endfor %}
             </ul>
+            {% if not row.ride.cancelled and row.stops and (row.stops|first).passingAt > date() %}
+                <form method="post" action="{{ path('driver_ride_cancel', {id: row.ride.id}) }}">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('cancel_ride_' ~ row.ride.id) }}">
+                    <button>Annuler le trajet</button>
+                </form>
+            {% endif %}
             <h3>Passagers</h3>
             <ul>
                 {% for booking in row.bookings %}
