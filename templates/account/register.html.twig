@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription · Covoiturage régional{% endblock %}
+
+{% block body %}
+    <h1>Créer un compte</h1>
+    {% if errors|default([]) %}
+        <ul role="alert">
+            {% for error in errors %}<li>{{ error }}</li>{% endfor %}
+        </ul>
+    {% endif %}
+    <form method="post" action="{{ path('app_register') }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('register') }}">
+        <p><label>Nom public <input name="display_name" maxlength="80" value="{{ display_name|default('') }}" required></label></p>
+        <p><label>Adresse électronique <input type="email" name="email" maxlength="180" value="{{ email|default('') }}" autocomplete="email" required></label></p>
+        <p><label>Mot de passe <input type="password" name="password" autocomplete="new-password" minlength="12" required></label></p>
+        <p><label><input type="checkbox" name="can_drive" value="1" {% if can_drive|default(false) %}checked{% endif %}> Je souhaite proposer des trajets</label></p>
+        <button>Créer mon compte</button>
+    </form>
+{% endblock %}

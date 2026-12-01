@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Covoiturage régional{% endblock %}</title>
+</head>
+<body>
+    <header><nav aria-label="Navigation principale"><a href="{{ path('app_register') }}">Inscription</a></nav></header>
+    <main>
+        {% for message in app.flashes('info') %}
+            <p role="status">{{ message }}</p>
+        {% endfor %}
+        {% block body %}{% endblock %}
+    </main>
+</body>
+</html>
