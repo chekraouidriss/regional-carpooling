@@ -1,0 +1,37 @@
+name: Qualité
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    env:
+      APP_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configurer PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql
+          coverage: none
+      - name: Installer les dépendances
+        run: composer install --no-interaction --prefer-dist
+      - name: Vérifier la syntaxe et la configuration
+        run: |
+          composer validate --strict
+          find src public config -name '*.php' -exec php -l {} \;
+          php bin/console lint:yaml config .github/workflows
+          php bin/console lint:container
+      - name: Exécuter les tests
+        run: |
+          if [ -x vendor/bin/phpunit ]; then
+            vendor/bin/phpunit
+          else
+            php bin/console about
+          fi
+      - name: Auditer les dépendances
+        run: composer audit --locked
