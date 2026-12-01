@@ -23,15 +23,11 @@ jobs:
       - name: Vérifier la syntaxe et la configuration
         run: |
           composer validate --strict
-          find src public config -name '*.php' -exec php -l {} \;
+          find src public config migrations tests -name '*.php' -exec php -l {} +
           php bin/console lint:yaml config .github/workflows
           php bin/console lint:container
       - name: Exécuter les tests
         run: |
-          if [ -x vendor/bin/phpunit ]; then
-            vendor/bin/phpunit
-          else
-            php bin/console about
-          fi
+          vendor/bin/phpunit
       - name: Auditer les dépendances
         run: composer audit --locked
