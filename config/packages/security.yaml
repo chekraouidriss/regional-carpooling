@@ -1,0 +1,15 @@
+security:
+    password_hashers:
+        App\Entity\Account: auto
+    providers:
+        accounts:
+            entity:
+                class: App\Entity\Account
+                property: email
+    firewalls:
+        dev:
+            pattern: ^/(_profiler|_wdt|css|images|js)/
+            security: false
+        main:
+            lazy: true
+            provider: accounts
