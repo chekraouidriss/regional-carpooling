@@ -20,7 +20,9 @@
             <ul>
                 {% for booking in row.bookings %}
                     <li>{{ booking.passenger.displayName }} — {{ booking.departure.city.name }} → {{ booking.arrival.city.name }},
-                        {{ booking.quantity }} place(s), {{ booking.status == 'confirmed' ? 'confirmée' : 'annulée' }}</li>
+                        {{ booking.quantity }} place(s), {{ booking.status == 'confirmed' ? 'confirmée' : 'annulée' }}
+                        {% include 'account/review_form.html.twig' %}
+                    </li>
                 {% else %}
                     <li>Aucune réservation.</li>
                 {% endfor %}

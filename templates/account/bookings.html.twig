@@ -17,6 +17,7 @@
             {% else %}
                 <p>{{ booking.status == 'cancelled_by_driver' ? 'Annulée par le conducteur' : 'Annulée par le passager' }} · remboursement simulé</p>
             {% endif %}
+            {% include 'account/review_form.html.twig' %}
         </article>
     {% else %}
         <p>Vous n’avez encore aucune réservation.</p>

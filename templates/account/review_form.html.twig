@@ -1,0 +1,8 @@
+{% if booking.status == 'confirmed' and not booking.ride.cancelled and booking.arrival.passingAt <= date() %}
+    <form method="post" action="{{ path('booking_review', {id: booking.id}) }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('review_' ~ booking.id) }}">
+        <label>Note sur 5 <input name="rating" type="number" min="1" max="5" required></label>
+        <label>Commentaire <textarea name="comment" maxlength="500"></textarea></label>
+        <button>Publier un avis</button>
+    </form>
+{% endif %}
