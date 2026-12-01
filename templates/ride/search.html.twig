@@ -22,6 +22,20 @@
                 <h3>{{ ride.departure }} → {{ ride.arrival }}</h3>
                 <p>{{ (ride.departure_time ~ ' UTC')|date('d/m/Y H:i', 'Africa/Casablanca') }}</p>
                 <p>{{ ride.driver }} · {{ (ride.unit_price / 100)|number_format(2, ',', ' ') }} DH par place</p>
+                {% if app.user %}
+                    <form method="post" action="{{ path('ride_book', {rideId: ride.id}) }}">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('reserve_' ~ ride.id) }}">
+                        <input type="hidden" name="departure" value="{{ ride.departure_id }}">
+                        <input type="hidden" name="arrival" value="{{ ride.arrival_id }}">
+                        <input type="hidden" name="from" value="{{ from }}">
+                        <input type="hidden" name="to" value="{{ to }}">
+                        <input type="hidden" name="date" value="{{ date }}">
+                        <label>Places <input name="quantity" type="number" min="1" max="{{ ride.capacity }}" value="1" required></label>
+                        <button>Réserver</button>
+                    </form>
+                {% else %}
+                    <a href="{{ path('app_login') }}">Se connecter pour réserver</a>
+                {% endif %}
             </article>
         {% else %}
             <p>Aucun trajet pour cette recherche.</p>
