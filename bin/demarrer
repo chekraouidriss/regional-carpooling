@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+if [ ! -f .env.compose.local ]; then
+    (
+        umask 077
+        set -C
+        printf 'APP_SECRET=%s\nDB_PASSWORD=%s\n' \
+            "$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')" \
+            "$(od -An -N24 -tx1 /dev/urandom | tr -d ' \n')" > .env.compose.local
+    )
+fi
+exec docker compose --env-file .env.compose.local up --build "$@"

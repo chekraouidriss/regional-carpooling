@@ -1,0 +1,8 @@
+.git
+vendor
+var
+.env.dev
+.env.local*
+.env.*.local
+prompt.md
+enonce-pfe-challenge

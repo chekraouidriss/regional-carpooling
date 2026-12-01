@@ -1,0 +1,28 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:${HTTP_PORT:-8080}:8080"
+    environment:
+      APP_ENV: dev
+      APP_SECRET: ${APP_SECRET:?utiliser bin/demarrer}
+      DB_PASSWORD: ${DB_PASSWORD:?utiliser bin/demarrer}
+    depends_on:
+      mysql:
+        condition: service_healthy
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: carpool
+      MYSQL_USER: carpool
+      MYSQL_PASSWORD: ${DB_PASSWORD:?utiliser bin/demarrer}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+volumes:
+  mysql-data:
