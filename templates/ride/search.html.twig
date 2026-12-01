@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Trouver un covoiturage</h1>
+    <form method="get" action="{{ path('ride_search') }}">
+        {% for field, label in {from: 'Départ', to: 'Arrivée'} %}
+            <label>{{ label }}
+                <select name="{{ field }}" required>
+                    <option value="">Choisir une ville</option>
+                    {% for city in cities %}<option value="{{ city.id }}" {{ city.id == (field == 'from' ? from : to) ? 'selected' }}>{{ city.name }}</option>{% endfor %}
+                </select>
+            </label>
+        {% endfor %}
+        <label>Date de départ <input type="date" name="date" value="{{ date }}" required></label>
+        <button>Rechercher</button>
+    </form>
+    {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+    {% if results is not null %}
+        <h2>Trajets proposés</h2>
+        {% for ride in results %}
+            <article>
+                <h3>{{ ride.departure }} → {{ ride.arrival }}</h3>
+                <p>{{ (ride.departure_time ~ ' UTC')|date('d/m/Y H:i', 'Africa/Casablanca') }}</p>
+                <p>{{ ride.driver }} · {{ (ride.unit_price / 100)|number_format(2, ',', ' ') }} DH par place</p>
+            </article>
+        {% else %}
+            <p>Aucun trajet pour cette recherche.</p>
+        {% endfor %}
+    {% endif %}
+{% endblock %}
