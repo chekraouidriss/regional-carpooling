@@ -6,7 +6,7 @@
     <title>{% block title %}Covoiturage régional{% endblock %}</title>
 </head>
 <body>
-    <header><nav aria-label="Navigation principale"><a href="{{ path('ride_search') }}">Rechercher</a> <a href="{{ path('app_register') }}">Inscription</a> <a href="{{ path('app_login') }}">Connexion</a>{% if is_granted('ROLE_DRIVER') %} <a href="{{ path('ride_publish') }}">Publier un trajet</a>{% endif %}</nav></header>
+    <header><nav aria-label="Navigation principale"><a href="{{ path('ride_search') }}">Rechercher</a> <a href="{{ path('app_register') }}">Inscription</a> <a href="{{ path('app_login') }}">Connexion</a>{% if is_granted('ROLE_DRIVER') %} <a href="{{ path('ride_publish') }}">Publier un trajet</a>{% endif %}{% if is_granted('ROLE_PASSENGER') %} <a href="{{ path('my_bookings') }}">Mes réservations</a>{% endif %}</nav></header>
     <main>
         {% for message in app.flashes('info') %}
             <p role="status">{{ message }}</p>

@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Mes réservations</h1>
+    {% for booking in bookings %}
+        <article>
+            <h2>{{ booking.departure.city.name }} → {{ booking.arrival.city.name }}</h2>
+            <p>{{ booking.departure.passingAt|date('d/m/Y H:i', 'Africa/Casablanca') }} · {{ booking.quantity }} place(s) · {{ (booking.amount / 100)|number_format(2, ',', ' ') }} DH</p>
+            {% if booking.status == 'confirmed' %}
+                <p>Confirmée · paiement simulé</p>
+                {% if booking.departure.passingAt > date() %}
+                    <form method="post" action="{{ path('booking_cancel', {id: booking.id}) }}">
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('cancel_booking_' ~ booking.id) }}">
+                        <button>Annuler ma réservation</button>
+                    </form>
+                {% endif %}
+            {% else %}
+                <p>{{ booking.status == 'cancelled_by_driver' ? 'Annulée par le conducteur' : 'Annulée par le passager' }} · remboursement simulé</p>
+            {% endif %}
+        </article>
+    {% else %}
+        <p>Vous n’avez encore aucune réservation.</p>
+    {% endfor %}
+{% endblock %}
