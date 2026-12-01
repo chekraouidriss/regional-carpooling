@@ -2,6 +2,13 @@
 
 {% block title %}Publier un trajet · Covoiturage régional{% endblock %}
 
+{% block head %}
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+    <link rel="stylesheet" href="/itineraire.css">
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+    <script defer src="/itineraire.js"></script>
+{% endblock %}
+
 {% block body %}
     <h1>Publier un trajet</h1>
     {% if error is defined %}<p role="alert">{{ error }}</p>{% endif %}
@@ -14,15 +21,19 @@
             <fieldset>
                 <legend>Étape {{ index + 1 }}</legend>
                 <label>Ville
-                    <select name="stops[{{ index }}][city]" {{ index < 2 ? 'required' }}>
+                    <select data-city name="stops[{{ index }}][city]" {{ index < 2 ? 'required' }}>
                         <option value="">Choisir une ville</option>
                         {% for city in cities %}<option value="{{ city.id }}">{{ city.name }}</option>{% endfor %}
                     </select>
                 </label>
                 <label>Horaire <input type="datetime-local" name="stops[{{ index }}][time]" {{ index < 2 ? 'required' }}></label>
-                <label>Prix vers l’étape suivante (centimes de DH) <input type="number" min="0" max="10000000" name="stops[{{ index }}][price]"></label>
+                <label>Prix vers l’étape suivante (centimes de DH) <input data-price type="number" min="0" max="10000000" name="stops[{{ index }}][price]"></label>
             </fieldset>
         {% endfor %}
+        <p><button type="button" data-routing-url="{{ path('ride_preview') }}">Voir l’itinéraire et suggérer les tarifs</button></p>
+        <p id="routing-status" role="status"></p>
+        <div id="routing-map" aria-label="Carte du trajet" hidden></div>
+        <p>Itinéraire <a href="https://project-osrm.org/">OSRM</a> et données © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. <a href="https://www.openstreetmap.org/fixthemap">Signaler une erreur sur la carte</a>.</p>
         <button>Publier</button>
     </form>
 {% endblock %}
