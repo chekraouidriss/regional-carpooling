@@ -1,13 +1,19 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
+
+random_hex() {
+    od -An -N "$1" -tx1 /dev/urandom | tr -d ' \n'
+}
+
 if [ ! -f .env.compose.local ]; then
     (
         umask 077
         set -C
-        printf 'APP_SECRET=%s\nDB_PASSWORD=%s\n' \
-            "$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')" \
-            "$(od -An -N24 -tx1 /dev/urandom | tr -d ' \n')" > .env.compose.local
+        printf 'APP_SECRET=%s\nDB_PASSWORD=%s\nDEMO_PASSWORD=%s\n' \
+            "$(random_hex 32)" "$(random_hex 24)" "$(random_hex 18)" > .env.compose.local
     )
+elif ! grep -q '^DEMO_PASSWORD=' .env.compose.local; then
+    printf 'DEMO_PASSWORD=%s\n' "$(random_hex 18)" >> .env.compose.local
 fi
 exec docker compose --env-file .env.compose.local up --build "$@"
