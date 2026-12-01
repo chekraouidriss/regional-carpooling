@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Administration</h1>
+    <h2>Villes</h2>
+    <ul>{% for city in cities %}<li>{{ city.name }}</li>{% else %}<li>Aucune ville.</li>{% endfor %}</ul>
+    <h2>Comptes</h2>
+    <ul>{% for account in accounts %}<li>{{ account.displayName }} · {{ account.userIdentifier }}</li>{% else %}<li>Aucun compte.</li>{% endfor %}</ul>
+    <h2>Véhicules</h2>
+    <ul>{% for vehicle in vehicles %}<li>{{ vehicle.label }} · {{ vehicle.owner.displayName }}</li>{% else %}<li>Aucun véhicule.</li>{% endfor %}</ul>
+    <h2>Trajets</h2>
+    <ul>
+        {% for ride in rides %}<li>Trajet {{ ride.id }} · {{ ride.driver.displayName }} · {{ ride.cancelled ? 'Annulé' : 'Publié' }}</li>
+        {% else %}<li>Aucun trajet.</li>{% endfor %}
+    </ul>
+    <h2>Réservations</h2>
+    <ul>
+        {% for booking in bookings %}
+            <li>{{ booking.passenger.displayName }} · {{ booking.departure.city.name }} → {{ booking.arrival.city.name }} · {{ booking.status == 'confirmed' ? 'Confirmée' : 'Annulée' }}</li>
+        {% else %}<li>Aucune réservation.</li>{% endfor %}
+    </ul>
+{% endblock %}
