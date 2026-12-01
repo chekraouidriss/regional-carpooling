@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Mes trajets</h1>
+    <p><a href="{{ path('ride_publish') }}">Publier un trajet</a></p>
+    {% for row in rides %}
+        <article>
+            <h2>{{ row.stops|map(stop => stop.city.name)|join(' → ') }}</h2>
+            <p>{{ row.state }} · {{ row.ride.vehicle.label }} · {{ row.ride.capacity }} place(s)</p>
+            <ul>
+                {% for stop in row.stops %}<li>{{ stop.city.name }} — {{ stop.passingAt|date('d/m/Y H:i', 'Africa/Casablanca') }}</li>{% endfor %}
+            </ul>
+            <h3>Passagers</h3>
+            <ul>
+                {% for booking in row.bookings %}
+                    <li>{{ booking.passenger.displayName }} — {{ booking.departure.city.name }} → {{ booking.arrival.city.name }},
+                        {{ booking.quantity }} place(s), {{ booking.status == 'confirmed' ? 'confirmée' : 'annulée' }}</li>
+                {% else %}
+                    <li>Aucune réservation.</li>
+                {% endfor %}
+            </ul>
+        </article>
+    {% else %}
+        <p>Vous n’avez encore publié aucun trajet.</p>
+    {% endfor %}
+{% endblock %}
