@@ -7,7 +7,24 @@
     {% block head %}{% endblock %}
 </head>
 <body>
-    <header><nav aria-label="Navigation principale"><a href="{{ path('ride_search') }}">Rechercher</a> <a href="{{ path('app_register') }}">Inscription</a> <a href="{{ path('app_login') }}">Connexion</a>{% if is_granted('ROLE_DRIVER') %} <a href="{{ path('driver_rides') }}">Mes trajets</a>{% endif %}{% if is_granted('ROLE_PASSENGER') %} <a href="{{ path('my_bookings') }}">Mes réservations</a>{% endif %}{% if is_granted('ROLE_ADMIN') %} <a href="{{ path('admin_index') }}">Administration</a>{% endif %}</nav></header>
+    <header>
+        <nav aria-label="Navigation principale">
+            <a href="{{ path('ride_search') }}">Rechercher</a>
+            {% if app.user %}
+                {% if is_granted('ROLE_DRIVER') %}<a href="{{ path('driver_rides') }}">Mes trajets</a>{% endif %}
+                <a href="{{ path('my_bookings') }}">Mes réservations</a>
+                {% if is_granted('ROLE_ADMIN') %}<a href="{{ path('admin_index') }}">Administration</a>{% endif %}
+                <a href="{{ path('account_profile', {id: app.user.id}) }}">Mon profil</a>
+                <form method="post" action="{{ path('app_logout') }}">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+                    <button>Se déconnecter</button>
+                </form>
+            {% else %}
+                <a href="{{ path('app_register') }}">Inscription</a>
+                <a href="{{ path('app_login') }}">Connexion</a>
+            {% endif %}
+        </nav>
+    </header>
     <main>
         {% for message in app.flashes('info') %}
             <p role="status">{{ message }}</p>

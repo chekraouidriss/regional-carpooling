@@ -21,3 +21,7 @@ security:
             login_throttling:
                 max_attempts: 5
                 interval: '1 minute'
+            logout:
+                path: app_logout
+                target: ride_search
+                enable_csrf: true

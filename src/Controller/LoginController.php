@@ -19,4 +19,10 @@ final class LoginController extends AbstractController
             'authentication_failed' => $authentication->getLastAuthenticationError() !== null,
         ]);
     }
+
+    #[Route('/deconnexion', name: 'app_logout', methods: ['POST'])]
+    public function logout(): never
+    {
+        throw new \LogicException('La déconnexion doit être interceptée par Symfony Security.');
+    }
 }
