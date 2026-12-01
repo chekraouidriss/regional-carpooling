@@ -20,6 +20,8 @@ final class AdminAccessTest extends TestCase
             $response = $kernel->handle(Request::create('/administration'));
             self::assertSame(302, $response->getStatusCode());
             self::assertStringEndsWith('/connexion', $response->headers->get('Location') ?? '');
+            $response = $kernel->handle(Request::create('/administration/villes', 'POST', ['name' => 'Agadir']));
+            self::assertSame(302, $response->getStatusCode());
         } finally {
             $kernel->shutdown();
         }

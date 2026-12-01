@@ -3,6 +3,11 @@
 {% block body %}
     <h1>Administration</h1>
     <h2>Villes</h2>
+    <form method="post" action="{{ path('admin_city_add') }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('city_add') }}">
+        <label>Nom <input name="name" maxlength="100" required></label>
+        <button>Ajouter la ville</button>
+    </form>
     <ul>{% for city in cities %}<li>{{ city.name }}</li>{% else %}<li>Aucune ville.</li>{% endfor %}</ul>
     <h2>Comptes</h2>
     <ul>{% for account in accounts %}<li>{{ account.displayName }} · {{ account.userIdentifier }}</li>{% else %}<li>Aucun compte.</li>{% endfor %}</ul>
