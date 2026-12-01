@@ -63,6 +63,13 @@ class Account implements UserInterface, PasswordAuthenticatedUserInterface
         return [...$this->roles, 'ROLE_USER', 'ROLE_PASSENGER'];
     }
 
+    public function grantAdminRole(): void
+    {
+        if (!in_array('ROLE_ADMIN', $this->roles, true)) {
+            $this->roles[] = 'ROLE_ADMIN';
+        }
+    }
+
     public function setPasswordHash(string $passwordHash): void
     {
         $this->password = $passwordHash;
