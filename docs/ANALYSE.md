@@ -47,17 +47,17 @@ Par courriel à `pfe@educationmedia.ma` :
 
 | Points | Critère | Vérification |
 |---:|---|---|
-| 15 | Historique Git | ☐ Dépôt public, commits explicites et réguliers, historique intact, progression poussée |
-| 10 | Note conceptuelle | ☐ PDF d’une page couvrant les six points de la démarche |
-| 10 | Modèle et décisions | ☐ Diagramme expliqué et réponses motivées aux cinq questions |
-| 10 | Tests automatisés | ☐ Couverture des règles métier, notamment la réservation concurrente |
-| 15 | Niveau 1 | ☐ Modèle, migrations, données de démonstration et back-office |
-| 15 | Niveau 2 | ☐ Disponibilité par segment, transactions, annulations et avis |
-| 10 | Niveau 3 | ☐ Comptes, recherche, réservation, espace conducteur, profils et avis |
-| 7 | Niveau 4 | ☐ Nominatim, OSRM, prix suggéré et carte |
-| 8 | Niveau 5 | ☐ Docker, initialisation en une commande, guide et essai sur une machine propre |
+| 15 | Historique Git | ☑ Dépôt public, commits explicites et réguliers, historique intact, progression poussée |
+| 10 | Note conceptuelle | ☑ PDF d’une page couvrant les six points de la démarche |
+| 10 | Modèle et décisions | ☑ Diagramme expliqué et réponses motivées aux cinq questions |
+| 10 | Tests automatisés | ☑ Couverture des règles métier, notamment la réservation concurrente |
+| 15 | Niveau 1 | ☑ Modèle, migrations, données de démonstration et back-office |
+| 15 | Niveau 2 | ☑ Disponibilité par segment, transactions, annulations et avis |
+| 10 | Niveau 3 | ☑ Comptes, recherche, réservation, espace conducteur, profils et avis |
+| 7 | Niveau 4 | ☑ Nominatim, OSRM, prix suggéré et carte |
+| 8 | Niveau 5 | ☑ Docker, initialisation en une commande, guide et essai sur une machine propre |
 | **100** | **Total hors bonus** | |
-| +15 | Traces IA | ☐ ZIP expurgé, `LISEZMOI.md` et preuves de vérification critique |
+| +15 | Traces IA | ☑ ZIP expurgé, `LISEZMOI.md` et preuves de vérification critique |
 
 ## Ordre de travail
 
@@ -67,3 +67,12 @@ Par courriel à `pfe@educationmedia.ma` :
 4. Livrer les parcours utilisateur du niveau 3. Préparer la note conceptuelle en parallèle pendant que les décisions sont récentes (20 points).
 5. Intégrer Nominatim et OSRM, puis valider Docker et le guide depuis un environnement propre (15 points pour les niveaux 4 et 5 cumulés).
 6. Vérifier le rendu attendu et préparer l’archive IA en collectant les traces au fil du travail (+15 points).
+
+## Vérification de livraison
+
+- Le dépôt GitHub public a été cloné sans identifiants. L’historique de `main` conserve les commits ciblés et leurs pushes. À la demande explicite du candidat, l’analyse a été commitée avant le squelette Symfony. L’énoncé prévoyait le squelette dès le premier commit.
+- Le schéma Doctrine et les migrations ont été validés sur MySQL 8. La suite complète compte 32 tests et 64 assertions, y compris le test avec deux processus pour la dernière place.
+- Le parcours HTTP sur un clone neuf couvre la connexion, les droits, la recherche, la réservation, les annulations, les avis et la déconnexion. La publication et la recherche d’un nouveau trajet ont aussi été vérifiées via HTTP.
+- La demande cartographique Agadir–Marrakech a renvoyé un itinéraire GeoJSON, une distance de 246,1 km et un tarif. Les empreintes des ressources Leaflet concordent avec les fichiers servis.
+- Le démarrage Docker a été testé dans un clone et sur un volume MySQL neufs, sur la machine de travail. GitHub Actions a également réussi les contrôles après le push du README.
+- La note conceptuelle PDF d’une page et le ZIP expurgé ont été générés localement. Le courriel de soumission reste à envoyer avant l’échéance.
