@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>{{ name }}</h1>
+    {% if average is not null %}<p>{{ average }}/5 · {{ count }} avis</p>{% endif %}
+    <h2>Avis reçus</h2>
+    {% for review in reviews %}
+        <article>
+            <h3>{{ review.display_name }} · {{ review.rating }}/5</h3>
+            {% if review.comment %}<p>{{ review.comment }}</p>{% endif %}
+        </article>
+    {% else %}
+        <p>Aucun avis pour le moment.</p>
+    {% endfor %}
+{% endblock %}

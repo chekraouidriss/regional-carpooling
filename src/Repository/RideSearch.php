@@ -31,7 +31,7 @@ final readonly class RideSearch
         return $this->connection->fetchAllAssociative(
             'SELECT r.id, c1.name AS departure, c2.name AS arrival, s1.passing_at AS departure_time,
                     s2.passing_at AS arrival_time, s1.id AS departure_id, s2.id AS arrival_id,
-                    a.display_name AS driver, r.capacity,
+                    a.id AS driver_id, a.display_name AS driver, r.capacity,
                     (SELECT SUM(seg.price_to_next) FROM ride_stop seg
                      WHERE seg.ride_id = r.id AND seg.position >= s1.position AND seg.position < s2.position) AS unit_price
              FROM ride_stop s1 JOIN ride_stop s2 ON s2.ride_id = s1.ride_id AND s2.position > s1.position

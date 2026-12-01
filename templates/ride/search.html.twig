@@ -21,7 +21,7 @@
             <article>
                 <h3>{{ ride.departure }} → {{ ride.arrival }}</h3>
                 <p>{{ (ride.departure_time ~ ' UTC')|date('d/m/Y H:i', 'Africa/Casablanca') }}</p>
-                <p>{{ ride.driver }} · {{ (ride.unit_price / 100)|number_format(2, ',', ' ') }} DH par place</p>
+                <p><a href="{{ path('account_profile', {id: ride.driver_id}) }}">{{ ride.driver }}</a> · {{ (ride.unit_price / 100)|number_format(2, ',', ' ') }} DH par place</p>
                 {% if app.user %}
                     <form method="post" action="{{ path('ride_book', {rideId: ride.id}) }}">
                         <input type="hidden" name="_csrf_token" value="{{ csrf_token('reserve_' ~ ride.id) }}">
